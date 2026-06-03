@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>StudyApp</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- TIMER PAGE -->
+<div id="page-timer" class="page active">
+  <div class="page-title">⏱ 计时器</div>
+  <div id="timer-wrap">
+    <div class="timer-display" id="timer-val">00:00</div>
+    <div class="timer-course" id="timer-course"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="timer-btn" onclick="startTimer()">开始计时</button>
+    </div>
+    <div class="btn-row" id="timer-extra-btns" style="display:none">
+      <button class="btn btn-secondary" onclick="resetTimer()">重置</button>
+      <button class="btn btn-danger" onclick="stopTimer()">停止并记录</button>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div style="font-weight:600;margin-bottom:8px">今日课程</div>
+    <div id="today-courses"><div class="empty">暂无课程</div></div>
+  </div>
+  <div class="card">
+    <div style="font-weight:600;margin-bottom:8px">最近记录</div>
+    <div id="sessions-list"><div class="empty">暂无记录</div></div>
+  </div>
+</div>
+
+<!-- SCHEDULE PAGE -->
+<div id="page-schedule" class="page">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div class="page-title" style="margin:0">📅 课表</div>
+    <button class="btn btn-primary" style="width:auto;padding:8px 16px" onclick="showCourseModal()">+ 课程</button>
+  </div>
+  <div class="card" style="overflow-x:auto;margin-top:12px">
+    <div class="schedule-table" id="schedule-grid"><div class="empty">暂无课程</div></div>
+  </div>
+  <div style="margin-top:12px;font-weight:600">课程列表</div>
+  <div id="courses-list"><div class="empty">点击「+ 课程」添加</div></div>
+</div>
+
+<!-- PLANS PAGE -->
+<div id="page-plans" class="page">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div class="page-title" style="margin:0">📋 计划</div>
+    <button class="btn btn-primary" style="width:auto;padding:8px 16px" onclick="showPlanModal()">+ 计划</button>
+  </div>
+  <div style="margin-top:12px;font-weight:600">今日计划</div>
+  <div id="plans-today"><div class="empty">今天还没有计划</div></div>
+</div>
+
+<!-- GAME PAGE -->
+<div id="page-game" class="page" style="padding:0">
+  <div id="game-content"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <div class="nav-item active" data-page="timer" onclick="navigate('timer')">
+    <div class="icon">⏱</div>
+    <div>计时</div>
+  </div>
+  <div class="nav-item" data-page="schedule" onclick="navigate('schedule')">
+    <div class="icon">📅</div>
+    <div>课表</div>
+  </div>
+  <div class="nav-item" data-page="plans" onclick="navigate('plans')">
+    <div class="icon">📋</div>
+    <div>计划</div>
+  </div>
+  <div class="nav-item" data-page="game" onclick="navigate('game')">
+    <div class="icon">🃏</div>
+    <div>游戏</div>
+  </div>
+</div>
+
+<!-- COURSE MODAL -->
+<div class="modal-overlay" id="course-modal">
+  <div class="modal">
+    <h3 id="course-modal-title">添加课程</h3>
+    <div class="fg"><label>课程名称</label><input id="c-name" placeholder="如：高等数学"></div>
+    <div class="fg"><label>教师</label><input id="c-teacher" placeholder="可选"></div>
+    <div class="fg"><label>教室</label><input id="c-room" placeholder="可选"></div>
+    <div class="fg"><label>上课时间</label><input type="time" id="c-start" value="08:00"><input type="time" id="c-end" value="09:40" style="margin-top:4px"></div>
+    <div class="fg"><label>上课星期</label><div class="wrow" id="weekday-select"></div></div>
+    <div class="fg"><label>颜色</label>
+      <div class="wrow" id="color-select"></div>
+    </div>
+    <div class="fg"><label>重复</label>
+      <select id="c-recurring"><option value="none">不重复</option><option value="daily">每天</option><option value="weekly">每周</option><option value="monthly">每月</option></select>
+    </div>
+    <div class="mbtns">
+      <button class="mc" onclick="closeModal('course-modal')">取消</button>
+      <button class="mf" onclick="saveCourse()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- PLAN MODAL -->
+<div class="modal-overlay" id="plan-modal">
+  <div class="modal">
+    <h3 id="plan-modal-title">添加计划</h3>
+    <div class="fg"><label>计划名称</label><input id="p-title" placeholder="如：复习第三章"></div>
+    <div class="fg"><label>日期</label><input type="date" id="p-date"></div>
+    <div class="fg"><label>时间</label><input type="time" id="p-time" value="09:00"></div>
+    <div class="fg"><label>预计时长(分钟)</label><input type="number" id="p-duration" value="60"></div>
+    <div class="fg"><label>重复</label>
+      <select id="p-recurring"><option value="none">不重复</option><option value="daily">每天</option><option value="weekly">每周</option><option value="monthly">每月</option></select>
+    </div>
+    <div class="mbtns">
+      <button class="mc" onclick="closeModal('plan-modal')">取消</button>
+      <button class="mf" onclick="savePlan()">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script><script src="ddz.js"></script></body></html>
+</body>
+</html>
